@@ -60,6 +60,8 @@ pub enum ModelPreset {
     Gemini,
     #[serde(rename = "groq")]
     Groq,
+    #[serde(rename = "together")]
+    Together,
     #[serde(rename = "ollama")]
     Ollama,
     #[serde(rename = "lmstudio")]
@@ -77,6 +79,7 @@ impl ModelPreset {
             ModelPreset::OpenAi => Preset::OpenAi,
             ModelPreset::Gemini => Preset::Gemini,
             ModelPreset::Groq => Preset::Groq,
+            ModelPreset::Together => Preset::Together,
             ModelPreset::Ollama => Preset::Ollama,
             ModelPreset::LmStudio => Preset::LmStudio,
             ModelPreset::Custom => Preset::Custom,
@@ -1047,6 +1050,7 @@ mod tests {
             (ModelPreset::OpenAi, "openai"),
             (ModelPreset::Gemini, "gemini"),
             (ModelPreset::Groq, "groq"),
+            (ModelPreset::Together, "together"),
             (ModelPreset::Ollama, "ollama"),
             (ModelPreset::LmStudio, "lmstudio"),
             (ModelPreset::Custom, "custom"),
@@ -1402,6 +1406,38 @@ mod tests {
             MomentProvider::Ready { config, recipient } => {
                 assert_eq!(recipient.host, "127.0.0.1");
                 assert!(config.api_key.is_none());
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn together_preset_goes_to_together_with_its_default_model() {
+        let mut s = windows();
+        s.model = StoredModel {
+            preset: ModelPreset::Together,
+            model: None,
+            base_url: None,
+        };
+        match moment_provider(&s, &KeyFile::default()) {
+            MomentProvider::Unusable { message } => assert!(message.contains("needs an API key")),
+            other => panic!("{other:?}"),
+        }
+        let keys = KeyFile {
+            model: Some(ModelKey {
+                preset: ModelPreset::Together,
+                base_url: "https://api.together.ai/v1".into(),
+                key: "k".into(),
+            }),
+            ..KeyFile::default()
+        };
+        match moment_provider(&s, &keys) {
+            MomentProvider::Ready { config, recipient } => {
+                assert_eq!(recipient.host, "api.together.ai");
+                assert_eq!(recipient.name, "Together AI");
+                assert_eq!(config.base_url, "https://api.together.ai/v1");
+                assert_eq!(config.model, "deepseek-ai/DeepSeek-V4.1-Flash");
+                assert_eq!(config.api_key.as_deref(), Some("k"));
             }
             other => panic!("{other:?}"),
         }

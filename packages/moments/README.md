@@ -92,6 +92,7 @@ interface ModelProvider {
 | `openai` | `https://api.openai.com/v1` |
 | `gemini` | `https://generativelanguage.googleapis.com/v1beta/openai` |
 | `groq` | `https://api.groq.com/openai/v1` |
+| `together` | `https://api.together.ai/v1` |
 | `ollama` | `http://127.0.0.1:11434/v1` |
 | `lmstudio` | `http://127.0.0.1:1234/v1` |
 

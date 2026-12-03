@@ -85,6 +85,7 @@ describe("presets", () => {
     ["openai", "https://api.openai.com/v1", "gpt-4.1-mini"],
     ["gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash"],
     ["groq", "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile"],
+    ["together", "https://api.together.ai/v1", "deepseek-ai/DeepSeek-V4.1-Flash"],
   ];
   it.each(cases)("%s has its base URL and default model", (preset, baseUrl, model) => {
     expect(presetProvider(preset, "k")).toMatchObject({ baseUrl, model, apiKey: "k" });
@@ -172,6 +173,10 @@ describe("env vars override the file", () => {
     const groq = loadConfig({ ...env, CLIPY_MODEL_PROVIDER: "groq", CLIPY_MODEL_API_KEY: "gsk-env" });
     expect(groq.modelPreset).toBe("groq");
     expect(groq.model).toEqual({ baseUrl: "https://api.groq.com/openai/v1", apiKey: "gsk-env", model: "llama-3.3-70b-versatile" });
+    expect(errorOf(() => loadConfig({ ...env, CLIPY_MODEL_PROVIDER: "together" })).message).toMatch(/Together AI needs an API key/);
+    const together = loadConfig({ ...env, CLIPY_MODEL_PROVIDER: "together", CLIPY_MODEL_API_KEY: "tgp-env" });
+    expect(together.modelPreset).toBe("together");
+    expect(together.model).toEqual({ baseUrl: "https://api.together.ai/v1", apiKey: "tgp-env", model: "deepseek-ai/DeepSeek-V4.1-Flash" });
   });
 
   it("never sends the saved key to another base URL", () => {

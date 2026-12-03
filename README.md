@@ -287,7 +287,7 @@ clipy record --local --mic
 
 For LM Studio or a custom endpoint, see the [provider settings](packages/config/README.md).
 
-Hosted providers work the same way (`openrouter`, `openai`, `gemini`, `groq`)
+Hosted providers work the same way (`openrouter`, `openai`, `gemini`, `groq`, `together`)
 with `CLIPY_MODEL_API_KEY`, or save the choice with
 `clipy local setup --model-provider ...`.
 
@@ -403,14 +403,14 @@ see how `planMoments` is called.
 ## Where your data goes
 
 Moment selection works with no key at all. To add spoken cues, point it at any
-OpenAI-compatible endpoint: OpenRouter, OpenAI, Google Gemini, Groq, or a model
+OpenAI-compatible endpoint: OpenRouter, OpenAI, Google Gemini, Groq, Together AI, or a model
 running on your machine with Ollama or LM Studio.
 
 | Choice | What leaves your machine |
 |---|---|
 | No model provider and on-device transcription | Nothing. |
 | Ollama or LM Studio | Nothing: the model runs on your machine. |
-| A model provider (OpenRouter, OpenAI, Gemini, Groq or a custom URL) | The transcript text, the labels of what you clicked, and a bounded sample of pointer and key events go to that provider, under its terms. Video and screenshots do not. With OpenRouter, requests also name the app (`HTTP-Referer: https://clipy.online`, `X-Title: Clipy`), as OpenRouter asks apps to. |
+| A model provider (OpenRouter, OpenAI, Gemini, Groq, Together AI or a custom URL) | The transcript text, the labels of what you clicked, and a bounded sample of pointer and key events go to that provider, under its terms. Video and screenshots do not. With OpenRouter, requests also name the app (`HTTP-Referer: https://clipy.online`, `X-Title: Clipy`), as OpenRouter asks apps to. |
 | On-device transcription | Nothing: the audio stays on your machine. |
 | A transcription key (OpenAI, Groq, Deepgram, AssemblyAI, ElevenLabs, Gemini or Rev.ai) | The audio goes to that provider, under its terms. |
 | Meeting notes from a model provider | The meeting transcript, with speaker names, goes to that provider, under its terms. With Ollama or LM Studio, nothing leaves your machine. See [meeting notes](docs/meetings.md#where-your-data-goes). |
